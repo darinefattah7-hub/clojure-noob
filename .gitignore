@@ -1,0 +1,32 @@
+# Leiningen
+/target/
+/classes/
+/checkouts/
+profiles.clj
+pom.xml
+pom.xml.asc
+*.jar
+*.class
+/.lein-*
+/.nrepl-port
+/.prepl-port
+
+# VS Code / Calva
+.calva/
+.lsp/
+.clj-kondo/
+*.calva-repl
+repl.calva-repl
+.cpcache/
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Other version control
+.hgignore
+.hg/
+
+# Documentation
+doc/
