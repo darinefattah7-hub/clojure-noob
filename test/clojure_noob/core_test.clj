@@ -30,19 +30,19 @@
   (testing "Works with different collection types"
     (is (= #{2 3} (mapset inc [1 1 2 2])))      ; vector
     (is (= #{2 3} (mapset inc '(1 1 2 2))))     ; list
-    (is (= #{2 3} (mapset inc #{1 2})))))   ; set
+    (is (= #{2 3} (mapset inc #{1})))))   ; set
 
 (deftest test-symmetrize-alien
   (testing "Alien symmetry creates 5 parts"
     (let [parts [{:name "arm" :size 3}]
-          result (symmetrize-body-parts parts)]
+          result (symmetrize-alien-body-parts parts)]
       (is (= 6 (count result)))  ; 1 original + 5 new
       (is (= "arm" (:name (first result))))
       (is (= "part-1-arm" (:name (second result))))
       (is (= "part-5-arm" (:name (last result))))))
   (testing "Works with multiple parts"
     (let [parts [{:name "arm" :size 3} {:name "leg" :size 4}]
-          result (symmetrize-body-parts parts)]
+          result (symmetrize-alien-body-parts parts)]
       (is (= 12 (count result))))))  ; 2 original + 10 new
 
 (deftest test-symmetrize-parts
