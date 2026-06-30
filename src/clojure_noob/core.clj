@@ -35,23 +35,24 @@
 
 ;; exercise 4 
 
-(defn symmetrize-body-parts
-  "Expects a seq of maps that have a :name and :size"
+(defn symmetrize-alien-body-parts
+  "Creates 5 symmetrical versions for aliens"
   [asym-body-parts]
-  (loop [remaining-asym-parts asym-body-parts ;; first variable , and the value of the first variable 
-         final-body-parts []] ;; second variable , and the value of the second variable which is an empty list
-    (if (empty? remaining-asym-parts)  ;; checks if list is empty ( remaing-asym-parts )
-      final-body-parts ;; if it is empty return the final-body-parts
-      (let [[part & rest-parts] remaining-asym-parts ;;split/ gets the first part
-        new-part {:name (str "right-" (:name part)) ;; creates a new part with the name "right-" and the size of the original part
-                      :size (:size part)}] ;; gets the size of the original part
-           (recur rest-parts ;; calls the loop again with the rest of the parts
-                  (into final-body-parts [part new-part])))))) ;; adds the original part and the new part to the final-body-parts list
-
+  (loop [remaining-asym-parts asym-body-parts ;; remaining parts to process
+         final-body-parts []] ;; final parts to return
+    (if (empty? remaining-asym-parts) ;; no more parts to process
+      final-body-parts ;; return the final parts
+      (let [[part & rest-parts] remaining-asym-parts ;; destructure the first part and the rest
+            name (:name part)  ; Get the name
+            new-parts (map #(hash-map :name (str "part-" % "-" name) ;; create new parts with names 
+                                      :size (:size part))
+                           (range 1 6))]  ; 
+        (recur rest-parts
+               (into final-body-parts (conj new-parts part))))))) 
 
 ;; in use
 (def body-prts [{:name "arm" :size 3} {:name "leg" :size 4}])
-(symmetrize-body-parts body-prts)
+(symmetrize-alien-body-parts body-prts)
 
 
 ;; last exercise 
@@ -70,3 +71,56 @@
                            (range 1 (inc num-parts)))]
         (recur rest-parts
                (into final-body-parts (conj new-parts part)))))))
+
+(first [1 2 3])
+(rest [1 2 3])
+(cons 0 [1 2 3]) 
+
+(map inc [1 2 3])
+(map #(* % 2 ) [1 2 3])
+
+ (defn format-name [person]
+  (str (:first person) " " (:last person)))
+
+(map format-name [ {:first "JOHN" :last "DOE"}
+                  { :first "Jane" :last "Smith"}])
+
+
+;; {} -> map
+;; [] -> vector
+;; () -> list/sequence
+;; declare functions used below to avoid unresolved-symbol errors when
+;; stats is evaluated before their definitions
+(declare sum avg)
+
+(defn stats [numbers]
+  (map #(% numbers) [sum count avg max min])) ;; # is for anonymous function, % is the argument passed to the function
+ ;; take a collection of numbers and return a collection of stats about them
+;; sum min avg etc are functions that take a collection of numbers and return a single number
+;; map collects all of the results into a sequence and returns it
+ 
+(defn sum [numbers]
+  (reduce + numbers)) ;; reduce takes a function and a collection and applies the function to the collection, returning a single value
+ 
+(defn avg [numbers]
+  (/ (sum numbers) (count numbers)));; avg takes a collection of numbers and returns the average, which is the sum divided by the count of the numbers
+
+;; reduce combines elements into a single value
+;; also needed to build a new data structure from a sequence of values
+;;also when we need to process data while maintaining state, like when we need to keep track of the current sum and count of numbers while calculating the average
+ (take 3 [1 2 3 4 5]) ;; take takes a number and a collection and returns a new collection with the first n elements of the original collection
+(drop 3 [1 2 3 4 5])  ;; ->  everything after first 3 (4 5)
+
+(filter even? [1 2 3 4 5]) ;; filter takes a predicate function and a collection and returns a new collection with only the elements that satisfy the predicate
+;; concat used for joining sequences together 
+(concat [1 2] [3 4]) ;; -> (1 2 3 4)
+(sort-by count ["aaa" "c" "bb"])  ;; -> ("c" "bb" "aaa")
+(defn expensive-computation [n]
+  (* n n))
+(def example-lazy-seq (map expensive-computation (range 1000000))) ;; example-lazy-seq is a lazy sequence that will only compute the values when they are needed
+(first example-lazy-seq)
+(first example-lazy-seq)
+(second example-lazy-seq)
+
+
+;; core-functions-in-depth exercises
