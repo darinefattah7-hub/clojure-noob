@@ -1,4 +1,4 @@
-(ns clojure-noob.core) 
+(ns clojure-noob.chapter3-exercises) 
 
 (defn inc-maker 
   "Create a custom incrementer function"
